@@ -1,0 +1,16 @@
+<section class="panel narrow">
+  <h1>Logi sisse</h1>
+  <p class="muted">Sisesta nimi ja email. V1 kasutab lihtsat kontopõhist ligipääsu invite-liigade jaoks.</p>
+
+  <%= form_with scope: :user, url: session_path, class: "stack" do |form| %>
+    <label>
+      Nimi
+      <%= form.text_field :name, required: true, autocomplete: "name" %>
+    </label>
+    <label>
+      Email
+      <%= form.email_field :email, required: true, autocomplete: "email" %>
+    </label>
+    <%= form.submit "Sisene" %>
+  <% end %>
+</section>

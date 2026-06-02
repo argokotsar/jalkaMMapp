@@ -1,0 +1,24 @@
+<h1>Admin: tulemused</h1>
+
+<table>
+  <thead>
+    <tr><th>#</th><th>Mäng</th><th>Etapp</th><th>Tulemus</th><th></th></tr>
+  </thead>
+  <tbody>
+    <% @matches.each do |match| %>
+      <tr>
+        <td><%= match.fifa_number %></td>
+        <td><%= match.title %></td>
+        <td><%= match.stage %></td>
+        <td>
+          <% if match.result&.final? %>
+            <%= match.result.home_score %> : <%= match.result.away_score %>
+          <% else %>
+            -
+          <% end %>
+        </td>
+        <td><%= link_to "Muuda", edit_admin_match_path(match) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

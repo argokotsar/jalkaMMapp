@@ -1,0 +1,5 @@
+<section class="panel narrow">
+  <h1>Liitu liigaga</h1>
+  <p><strong><%= @league.name %></strong></p>
+  <%= button_to "Liitu", invitation_path(@league.invite_token), method: :post %>
+</section>

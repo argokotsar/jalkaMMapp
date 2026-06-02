@@ -1,0 +1,36 @@
+<h1>Alagrupi ennustus</h1>
+<p class="muted">Vali igas alagrupis lõppjärjestus. Märgi täpselt 8 kolmanda koha tiimi, kes sinu arvates edasi saavad.</p>
+
+<%= form_with url: league_prediction_path(@league), method: :patch, class: "stack" do %>
+  <div class="groups-grid">
+    <% League::GROUPS.each do |group| %>
+      <% prediction = @prediction_set.group_predictions.find { |item| item.group_label == group } %>
+      <fieldset class="panel">
+        <legend>Grupp <%= group %></legend>
+        <% 4.times do |index| %>
+          <label>
+            <%= index + 1 %>. koht
+            <%= select_tag "groups[#{group}][positions][]",
+              options_from_collection_for_select(@teams_by_group.fetch(group, []), :id, :name, prediction&.team_ids&.[](index)),
+              include_blank: "Vali tiim",
+              required: true %>
+          </label>
+        <% end %>
+        <label class="inline">
+          <%= check_box_tag "third_place_groups[]", group, prediction&.third_place_qualifier? %>
+          3. koht pääseb edasi
+        </label>
+      </fieldset>
+    <% end %>
+  </div>
+
+  <section class="panel">
+    <h2>Maailmameister</h2>
+    <%= select_tag :champion_team_id,
+      options_from_collection_for_select(Team.grouped, :id, :name, @prediction_set.champion_prediction&.team_id),
+      include_blank: "Vali meister",
+      required: true %>
+  </section>
+
+  <%= submit_tag "Salvesta ennustus" %>
+<% end %>

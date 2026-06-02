@@ -1,0 +1,21 @@
+<h1>Knockout ennustus</h1>
+<p class="muted">Iga mäng lukustub oma avavile hetkel. Vali võitja ja soovi korral võidumeetod.</p>
+
+<%= form_with url: league_knockout_prediction_path(@league), method: :patch, class: "stack" do %>
+  <div class="cards">
+    <% @matches.each do |match| %>
+      <% prediction = @prediction_set.knockout_predictions.find { |item| item.match_id == match.id } %>
+      <fieldset class="card">
+        <legend>#<%= match.fifa_number %> <%= match.stage.upcase %></legend>
+        <strong><%= match.title %></strong>
+        <%= select_tag "matches[#{match.id}][winner_id]",
+          options_from_collection_for_select([ match.home_team, match.away_team ].compact, :id, :name, prediction&.winner_id),
+          include_blank: "Vali võitja" %>
+        <%= select_tag "matches[#{match.id}][win_method]",
+          options_for_select(Result::WIN_METHODS.map { |method| [ method.humanize, method ] }, prediction&.win_method),
+          include_blank: "Võidumeetod" %>
+      </fieldset>
+    <% end %>
+  </div>
+  <%= submit_tag "Salvesta knockout" %>
+<% end %>

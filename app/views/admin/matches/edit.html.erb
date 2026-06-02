@@ -1,0 +1,28 @@
+<section class="panel narrow">
+  <h1>#<%= @match.fifa_number %> <%= @match.title %></h1>
+
+  <%= form_with model: [ :admin, @match ], scope: :result, url: admin_match_path(@match), method: :patch, class: "stack" do |form| %>
+    <label>
+      Kodutiimi väravad
+      <%= form.number_field :home_score, min: 0 %>
+    </label>
+    <label>
+      Võõrsiltiimi väravad
+      <%= form.number_field :away_score, min: 0 %>
+    </label>
+    <label>
+      Võitja
+      <%= form.collection_select :winner_id, [ @match.home_team, @match.away_team ].compact, :id, :name, include_blank: "Viik või täpsustub" %>
+    </label>
+    <label>
+      Võidumeetod
+      <%= form.select :win_method, Result::WIN_METHODS.map { |method| [ method.humanize, method ] } %>
+    </label>
+    <label class="inline">
+      <%= form.check_box :final %>
+      Ametlik lõpptulemus
+    </label>
+    <%= form.hidden_field :source, value: "manual" %>
+    <%= form.submit "Salvesta" %>
+  <% end %>
+</section>

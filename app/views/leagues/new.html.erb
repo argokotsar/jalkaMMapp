@@ -1,0 +1,15 @@
+<section class="panel narrow">
+  <h1>Loo liiga</h1>
+
+  <%= form_with model: @league, class: "stack" do |form| %>
+    <label>
+      Nimi
+      <%= form.text_field :name, required: true, placeholder: "Sõprade MM 2026" %>
+    </label>
+    <label>
+      Alagrupi ennustuste lukuaeg
+      <%= form.datetime_field :lock_at %>
+    </label>
+    <%= form.submit "Loo liiga" %>
+  <% end %>
+</section>

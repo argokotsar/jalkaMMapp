@@ -1,0 +1,22 @@
+<section class="split">
+  <div>
+    <h1>Sinu liigad</h1>
+    <% if @leagues.any? %>
+      <div class="cards">
+        <% @leagues.each do |league| %>
+          <%= link_to league, class: "card" do %>
+            <strong><%= league.name %></strong>
+            <span><%= league.memberships.count %> osalejat</span>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="muted">Sul pole veel ühtegi liigat. Loo esimene või liitu invite lingiga.</p>
+    <% end %>
+  </div>
+
+  <aside class="panel">
+    <h2>Uus liiga</h2>
+    <%= link_to "Loo liiga", new_league_path, class: "button" %>
+  </aside>
+</section>

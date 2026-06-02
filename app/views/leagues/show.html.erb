@@ -1,0 +1,50 @@
+<section class="league-header">
+  <div>
+    <h1><%= @league.name %></h1>
+    <p class="muted">Alagrupi ennustused <%= @league.locked? ? "on lukus" : "lukustuvad #{@league.lock_at&.strftime("%d.%m.%Y %H:%M")}" %>.</p>
+  </div>
+  <div class="actions">
+    <%= link_to "Alagrupi ennustus", edit_league_prediction_path(@league), class: "button" %>
+    <%= link_to "Knockout", edit_league_knockout_prediction_path(@league), class: "button secondary" %>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Invite link</h2>
+  <code><%= invitation_url(@league.invite_token) %></code>
+</section>
+
+<section class="grid-two">
+  <div>
+    <h2>Leaderboard</h2>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Mängija</th><th>Punktid</th></tr>
+      </thead>
+      <tbody>
+        <% @leaderboard.each_with_index do |prediction_set, index| %>
+          <tr>
+            <td><%= index + 1 %></td>
+            <td><%= prediction_set.user.name %></td>
+            <td><%= prediction_set.total_score %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    <h2>Järgmised mängud</h2>
+    <div class="cards">
+      <% @matches.each do |match| %>
+        <div class="card">
+          <strong><%= match.title %></strong>
+          <span><%= match.stage.upcase %> · <%= match.kickoff_at&.strftime("%d.%m %H:%M") || "Aeg täpsustub" %></span>
+          <% if match.result&.final? %>
+            <span><%= match.result.home_score %> : <%= match.result.away_score %></span>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
